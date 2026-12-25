@@ -4,26 +4,29 @@
 
 :root {
   color-scheme: light;
-  --bg: #fbfcfe;
-  --band: #eef2f9;
+  --bg: #fcfbff;
+  --band: #f1edfa;
   --surface: #ffffff;
-  --text: #18203a;
-  --muted: #4f5b75;
-  --line: #d6ddea;
-  --link: #174f9e;
+  --text: #1c1733;
+  --muted: #575070;
+  --line: #ddd6ec;
+  --link: #5b2fa0;
   --gold: #f4c95d;
-  --on-gold: #18203a;
+  --on-gold: #1c1733;
+  --violet-band: radial-gradient(circle at 12% 20%, rgba(244, 201, 93, .07), transparent 32%), radial-gradient(circle at 88% 12%, rgba(76, 201, 240, .14), transparent 30%), linear-gradient(135deg, #18183a 0%, #331a68 55%, #552e92 100%);
 }
 :root.dark {
   color-scheme: dark;
-  --bg: #0e1425;
-  --band: #151d34;
-  --surface: #18213a;
-  --text: #edf1fa;
-  --muted: #b1bcd3;
-  --line: #2d3856;
-  --link: #8fc4ff;
+  --bg: #100d22;
+  --band: #1a1436;
+  --surface: #1f1940;
+  --text: #f1eefb;
+  --muted: #bfb7da;
+  --line: #392f61;
+  --link: #c8b3ff;
 }
+/* The violet band at the top of each page uses light text in both themes. */
+.hero, .page-head { --text: #ffffff; --muted: #e0d9f5; --link: #dccfff; --surface: rgba(255, 255, 255, .1); --line: rgba(255, 255, 255, .28); color: var(--text); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
@@ -65,7 +68,7 @@ ul { padding-left: 1.15em; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* Page openings */
-.hero, .page-head { background: var(--band); border-bottom: 1px solid var(--line); }
+.hero, .page-head { background: var(--violet-band); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 56px; align-items: center; padding-block: 52px; }
 .hero .role { margin-top: 12px; font-size: 1.3rem; line-height: 1.4; }
 .hero .intro { margin: 18px 0 26px; max-width: 58ch; color: var(--muted); font-size: 1.1rem; }
