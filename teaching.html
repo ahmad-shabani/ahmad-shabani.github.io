@@ -1,785 +1,127 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Teaching Experiences | Ahmad Shabani</title>
+  <title>Teaching | Ahmad Shabani</title>
+  <meta name="description" content="University courses taught by Ahmad Shabani at KTH, Amirkabir University of Technology and the University of Tehran, with course syllabi.">
+  <link rel="canonical" href="https://ahmad-shabani.github.io/teaching.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Teaching | Ahmad Shabani">
+  <meta property="og:description" content="University courses taught by Ahmad Shabani at KTH, Amirkabir University of Technology and the University of Tehran, with course syllabi.">
+  <meta property="og:url" content="https://ahmad-shabani.github.io/teaching.html">
+  <meta property="og:image" content="https://ahmad-shabani.github.io/assets/img/ahmad-profile.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-    /* Teaching page v10: clean classroom photo band.
-       The image frame spans the full content columns on desktop. */
-    .class-photo-fixed-section {
-      padding: 30px 0 8px !important;
-    }
-    .class-photo-fixed-card {
-      width: 100% !important;
-      margin: 0 auto !important;
-      padding: 10px !important;
-      border-radius: 26px !important;
-      background: var(--card, #ffffff) !important;
-      border: 1px solid var(--border, rgba(30, 41, 59, 0.12)) !important;
-      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.10) !important;
-      overflow: hidden !important;
-    }
-    .class-photo-fixed-text {
-      display: none !important;
-    }
-    .class-photo-fixed-frame {
-      width: 100% !important;
-      height: clamp(270px, 28vw, 365px) !important;
-      margin: 0 auto !important;
-      overflow: hidden !important;
-      border-radius: 20px !important;
-      background: #eef2f7 !important;
-    }
-    .class-photo-fixed-frame img {
-      display: block !important;
-      width: 100% !important;
-      height: 100% !important;
-      object-fit: cover !important;
-      object-position: center center !important;
-      max-width: none !important;
-      max-height: none !important;
-    }
-    body.dark .class-photo-fixed-card {
-      background: rgba(17, 24, 39, 0.92) !important;
-      border-color: rgba(255, 255, 255, 0.10) !important;
-    }
-    @media (min-width: 1180px) {
-      .class-photo-fixed-card { width: 100% !important; }
-      .class-photo-fixed-frame { height: 375px !important; }
-    }
-    @media (max-width: 760px) {
-      .class-photo-fixed-card { max-width: 92vw !important; padding: 8px !important; border-radius: 22px !important; }
-      .class-photo-fixed-frame { height: 185px !important; border-radius: 17px !important; }
-    }
-    @media (max-width: 520px) {
-      .class-photo-fixed-frame { height: 155px !important; }
-    }
-  
-    /* Course links: title itself is clickable, with clean external-link icon */
-    .course-copy {
-      min-width: 0 !important;
-      width: 100% !important;
-    }
-
-    .course-title-link {
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 10px !important;
-      width: 100% !important;
-      min-height: 30px !important;
-      padding: 6px 8px !important;
-      border-radius: 12px !important;
-      color: inherit !important;
-      text-decoration: none !important;
-      transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease, border-color 0.16s ease !important;
-      border: 1px solid transparent !important;
-    }
-
-    .course-title-link:hover {
-      background: rgba(255, 231, 136, 0.12) !important;
-      border-color: rgba(255, 231, 136, 0.32) !important;
-      color: var(--gold, #f5c542) !important;
-      transform: translateY(-1px) !important;
-    }
-
-    body:not(.dark) .course-title-link:hover {
-      background: rgba(21, 101, 192, 0.07) !important;
-      border-color: rgba(21, 101, 192, 0.18) !important;
-      color: #135f9f !important;
-    }
-
-    .course-title-text {
-      min-width: 0 !important;
-      line-height: 1.25 !important;
-    }
-
-    .course-link-icon {
-      flex: 0 0 auto !important;
-      width: 24px !important;
-      height: 24px !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      border-radius: 9px !important;
-      background: linear-gradient(135deg, #fff1a8, #ffd66f) !important;
-      color: #111827 !important;
-      box-shadow: 0 8px 18px rgba(255, 214, 111, 0.16) !important;
-    }
-
-    .course-link-icon svg {
-      width: 15px !important;
-      height: 15px !important;
-      fill: none !important;
-      stroke: currentColor !important;
-      stroke-width: 2.4 !important;
-      stroke-linecap: round !important;
-      stroke-linejoin: round !important;
-    }
-
-    .course-item:hover .course-link-icon {
-      filter: brightness(1.05) !important;
-    }
-
-  
-    /* Safety: keep menu visible while scrolling */
-    .topbar {
-      position: sticky !important;
-      top: 0 !important;
-      z-index: 9999 !important;
-      backdrop-filter: blur(18px) !important;
-      -webkit-backdrop-filter: blur(18px) !important;
-    }
-
-
-    /* Final compact teaching refinement */
-    .teaching-experience-section {
-      padding-top: 22px !important;
-    }
-
-    .teaching-layout {
-      gap: 14px !important;
-      align-items: start !important;
-    }
-
-    .teaching-summary.card {
-      padding: 18px !important;
-      border-radius: 22px !important;
-    }
-
-    .teaching-summary .summary-icon {
-      width: 42px !important;
-      height: 42px !important;
-      border-radius: 14px !important;
-      font-size: 1.15rem !important;
-      margin-bottom: 10px !important;
-    }
-
-    .teaching-summary h2 {
-      font-size: 1.18rem !important;
-      margin: 0 0 8px !important;
-      letter-spacing: -0.035em !important;
-    }
-
-    .teaching-summary p {
-      font-size: 0.78rem !important;
-      line-height: 1.5 !important;
-      margin-bottom: 10px !important;
-    }
-
-    .teaching-focus {
-      gap: 5px !important;
-    }
-
-    .teaching-focus span {
-      padding: 5px 8px !important;
-      font-size: 0.65rem !important;
-      border-radius: 999px !important;
-      line-height: 1 !important;
-    }
-
-    .teaching-list {
-      gap: 10px !important;
-    }
-
-    .teaching-card {
-      padding: 18px 18px 16px !important;
-      border-radius: 24px !important;
-      min-height: 0 !important;
-    }
-
-    .teaching-card.featured,
-    .teaching-card.kth-card,
-    .teaching-card.ut-card {
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07) !important;
-    }
-
-    body.dark .teaching-card.featured,
-    body.dark .teaching-card.kth-card,
-    body.dark .teaching-card.ut-card {
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18) !important;
-    }
-
-    .teaching-card-head {
-      gap: 12px !important;
-      margin-bottom: 10px !important;
-      align-items: center !important;
-    }
-
-    .teaching-card-head h2 {
-      font-size: clamp(1.18rem, 1.8vw, 1.58rem) !important;
-      line-height: 1.08 !important;
-      margin: 7px 0 0 !important;
-      letter-spacing: -0.045em !important;
-      max-width: 760px !important;
-    }
-
-    .role-badge {
-      padding: 5px 9px !important;
-      font-size: 0.62rem !important;
-      letter-spacing: 0.075em !important;
-      border-radius: 999px !important;
-    }
-
-    .institution-mark.emblem-wrap,
-    .kth-emblem-wrap {
-      width: 72px !important;
-      height: 72px !important;
-      min-width: 72px !important;
-      border-radius: 20px !important;
-      padding: 8px !important;
-    }
-
-    .institution-emblem {
-      width: 58px !important;
-      height: 58px !important;
-      object-fit: contain !important;
-    }
-
-    .info-grid {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 7px !important;
-      margin: 8px 0 12px !important;
-    }
-
-    .info-chip {
-      min-height: 0 !important;
-      padding: 7px 10px !important;
-      border-radius: 14px !important;
-      font-size: 0.72rem !important;
-      gap: 7px !important;
-      line-height: 1.1 !important;
-    }
-
-    .info-icon {
-      font-size: 0.86rem !important;
-      line-height: 1 !important;
-    }
-
-    .course-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 7px !important;
-      margin-top: 0 !important;
-    }
-
-    .course-grid.single {
-      grid-template-columns: 1fr !important;
-      max-width: 100% !important;
-    }
-
-    .course-item {
-      min-height: 0 !important;
-      padding: 8px 9px !important;
-      border-radius: 16px !important;
-      gap: 7px !important;
-      align-items: center !important;
-      box-shadow: none !important;
-    }
-
-    .course-icon {
-      font-size: 0.72rem !important;
-      width: 14px !important;
-      min-width: 14px !important;
-      line-height: 1 !important;
-    }
-
-    .course-title-link {
-      min-height: 0 !important;
-      padding: 3px 4px !important;
-      border-radius: 10px !important;
-      gap: 6px !important;
-    }
-
-    .course-title-text {
-      font-size: 0.84rem !important;
-      line-height: 1.22 !important;
-      font-weight: 850 !important;
-      letter-spacing: -0.015em !important;
-    }
-
-    .course-link-icon {
-      width: 21px !important;
-      height: 21px !important;
-      border-radius: 8px !important;
-      box-shadow: 0 6px 14px rgba(255, 214, 111, 0.14) !important;
-    }
-
-    .course-link-icon svg {
-      width: 13px !important;
-      height: 13px !important;
-      stroke-width: 2.5 !important;
-    }
-
-    .class-photo-fixed-section {
-      padding: 22px 0 6px !important;
-    }
-
-    .class-photo-fixed-card {
-      padding: 8px !important;
-      border-radius: 22px !important;
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08) !important;
-    }
-
-    .class-photo-fixed-frame {
-      height: clamp(230px, 24vw, 315px) !important;
-      border-radius: 17px !important;
-    }
-
-    @media (min-width: 1180px) {
-      .class-photo-fixed-frame { height: 315px !important; }
-    }
-
-    @media (max-width: 980px) {
-      .teaching-layout {
-        grid-template-columns: 1fr !important;
-      }
-
-      .teaching-summary.card {
-        padding: 16px !important;
-      }
-
-      .teaching-card {
-        padding: 16px !important;
-      }
-
-      .institution-mark.emblem-wrap,
-      .kth-emblem-wrap {
-        width: 64px !important;
-        height: 64px !important;
-        min-width: 64px !important;
-      }
-
-      .institution-emblem {
-        width: 52px !important;
-        height: 52px !important;
-      }
-    }
-
-    @media (max-width: 700px) {
-      .teaching-card-head {
-        align-items: flex-start !important;
-      }
-
-      .institution-mark.emblem-wrap,
-      .kth-emblem-wrap {
-        width: 58px !important;
-        height: 58px !important;
-        min-width: 58px !important;
-        border-radius: 17px !important;
-      }
-
-      .institution-emblem {
-        width: 46px !important;
-        height: 46px !important;
-      }
-
-      .course-grid {
-        grid-template-columns: 1fr !important;
-      }
-
-      .teaching-card-head h2 {
-        font-size: 1.18rem !important;
-      }
-
-      .info-chip {
-        font-size: 0.69rem !important;
-        padding: 6px 8px !important;
-      }
-
-      .class-photo-fixed-frame {
-        height: 165px !important;
-      }
-    }
-
-
-    /* Emblem anti-crop fix: keep compact boxes but show the full university logos */
-    .institution-mark.emblem-wrap,
-    .kth-emblem-wrap {
-      overflow: visible !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      padding: 10px !important;
-      background: rgba(255, 255, 255, 0.08) !important;
-    }
-
-    body:not(.dark) .institution-mark.emblem-wrap,
-    body:not(.dark) .kth-emblem-wrap {
-      background: rgba(255, 255, 255, 0.92) !important;
-    }
-
-    .institution-emblem {
-      width: 100% !important;
-      height: 100% !important;
-      max-width: 48px !important;
-      max-height: 48px !important;
-      object-fit: contain !important;
-      object-position: center center !important;
-      display: block !important;
-    }
-
-    @media (max-width: 980px) {
-      .institution-emblem {
-        max-width: 44px !important;
-        max-height: 44px !important;
-      }
-    }
-
-    @media (max-width: 700px) {
-      .institution-emblem {
-        max-width: 40px !important;
-        max-height: 40px !important;
-      }
-    }
-
-
-    /* Final emblem visibility fix: use padded emblem files and force full-logo display */
-    .institution-mark.emblem-wrap,
-    .kth-emblem-wrap {
-      width: 68px !important;
-      height: 68px !important;
-      min-width: 68px !important;
-      max-width: 68px !important;
-      max-height: 68px !important;
-      padding: 6px !important;
-      overflow: hidden !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      border-radius: 20px !important;
-      background: rgba(255, 255, 255, 0.94) !important;
-    }
-
-    body.dark .institution-mark.emblem-wrap,
-    body.dark .kth-emblem-wrap {
-      background: rgba(255, 255, 255, 0.94) !important;
-      border-color: rgba(255, 255, 255, 0.16) !important;
-    }
-
-    .institution-emblem {
-      width: 100% !important;
-      height: 100% !important;
-      max-width: 56px !important;
-      max-height: 56px !important;
-      object-fit: contain !important;
-      object-position: center center !important;
-      display: block !important;
-      border-radius: 0 !important;
-    }
-
-    @media (max-width: 980px) {
-      .institution-mark.emblem-wrap,
-      .kth-emblem-wrap {
-        width: 62px !important;
-        height: 62px !important;
-        min-width: 62px !important;
-        max-width: 62px !important;
-        max-height: 62px !important;
-      }
-      .institution-emblem {
-        max-width: 50px !important;
-        max-height: 50px !important;
-      }
-    }
-
-    @media (max-width: 700px) {
-      .institution-mark.emblem-wrap,
-      .kth-emblem-wrap {
-        width: 56px !important;
-        height: 56px !important;
-        min-width: 56px !important;
-        max-width: 56px !important;
-        max-height: 56px !important;
-        border-radius: 16px !important;
-      }
-      .institution-emblem {
-        max-width: 45px !important;
-        max-height: 45px !important;
-      }
-    }
-
-
-    /* Final square-frame fix for university emblems */
-    .institution-mark.emblem-wrap,
-    .kth-emblem-wrap {
-      width: 64px !important;
-      height: 64px !important;
-      min-width: 64px !important;
-      min-height: 64px !important;
-      max-width: 64px !important;
-      max-height: 64px !important;
-      aspect-ratio: 1 / 1 !important;
-      padding: 6px !important;
-      border-radius: 14px !important; /* rounded square, not pill */
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      overflow: hidden !important;
-      box-sizing: border-box !important;
-      flex: 0 0 64px !important;
-      background: rgba(255,255,255,0.96) !important;
-    }
-
-    .institution-emblem {
-      width: 100% !important;
-      height: 100% !important;
-      max-width: 50px !important;
-      max-height: 50px !important;
-      object-fit: contain !important;
-      object-position: center center !important;
-      display: block !important;
-    }
-
-    @media (max-width: 980px) {
-      .institution-mark.emblem-wrap,
-      .kth-emblem-wrap {
-        width: 58px !important;
-        height: 58px !important;
-        min-width: 58px !important;
-        min-height: 58px !important;
-        max-width: 58px !important;
-        max-height: 58px !important;
-        flex: 0 0 58px !important;
-        border-radius: 13px !important;
-      }
-
-      .institution-emblem {
-        max-width: 45px !important;
-        max-height: 45px !important;
-      }
-    }
-
-    @media (max-width: 700px) {
-      .institution-mark.emblem-wrap,
-      .kth-emblem-wrap {
-        width: 54px !important;
-        height: 54px !important;
-        min-width: 54px !important;
-        min-height: 54px !important;
-        max-width: 54px !important;
-        max-height: 54px !important;
-        flex: 0 0 54px !important;
-        border-radius: 12px !important;
-      }
-
-      .institution-emblem {
-        max-width: 41px !important;
-        max-height: 41px !important;
-      }
-    }
-
-  </style>
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark'); } catch (error) {}
+  </script>
 </head>
 <body>
-<header class="topbar">
-  <div class="container nav">
-    <a class="brand" href="index.html"><span class="logo">AS</span><span>Ahmad Shabani</span></a>
-    <button class="mobile-menu" data-nav-toggle>Menu</button>
-    <nav class="nav-links">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Ahmad Shabani</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="career.html">Career</a>
-      <a class="active" href="teaching.html">Teaching</a>
+      <a href="teaching.html" aria-current="page">Teaching</a>
       <a href="publications.html">Publications</a>
       <a href="projects.html">Projects</a>
       <a href="contact.html">Contact</a>
-      <a class="btn gold" href="files/Ahmad_Shabani_CV.pdf" target="_blank">CV</a>
-      <button type="button" data-theme-toggle>◐</button>
     </nav>
+    <a class="btn primary" href="files/Ahmad_Shabani_CV.pdf" target="_blank" rel="noopener">CV</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
 
-<main>
-  <section class="page-hero teaching-hero">
-    <div class="container">
-      <h1>Teaching Experiences</h1>
+<main id="main">
+<section class="page-head">
+    <div class="wrap">
+      <h1>Teaching</h1>
+      <p>My courses connect the foundations of computer engineering with practical system design, embedded systems and hardware security.</p>
     </div>
   </section>
 
-
-
-  <section class="class-photo-fixed-section" aria-label="Teaching classroom photo">
-    <div class="container">
-      <div class="class-photo-fixed-card">
-        <figure class="class-photo-fixed-frame">
-          <img src="assets/img/class.jpg" alt="Ahmad Shabani with students in a classroom" loading="lazy">
-        </figure>
-      </div>
+  <section class="section class-photo">
+    <div class="wrap">
+      <img src="assets/img/class.jpg" width="1600" height="526" alt="Ahmad Shabani with a group of students in a classroom">
     </div>
   </section>
 
-  <section class="section compact teaching-experience-section">
-    <div class="container teaching-layout">
-      <aside class="teaching-summary card">
-        <div class="summary-icon">🎓</div>
-        <h2>Teaching Profile</h2>
-        <p>
-          My teaching connects core computer engineering foundations with practical system design, hardware security, embedded systems, and implementation-level thinking.
-        </p>
-        <div class="teaching-focus">
-          <span>Computer Architecture</span>
-          <span>Logic Design</span>
-          <span>Embedded Systems</span>
-          <span>Cyber-Physical Systems</span>
-          <span>Digital Forensics</span>
-          <span>VHDL & Digital Design</span>
+  <section class="section" id="courses">
+    <div class="wrap">
+      <h2>Courses</h2>
+      <article class="school">
+        <img class="emblem" src="assets/img/kth-emblem.png" width="64" height="64" alt="">
+        <div>
+          <h3><a href="https://www.kth.se/en" target="_blank" rel="noopener">KTH Royal Institute of Technology</a></h3>
+          <p class="muted">Teacher, Aug 2026 – Oct 2026. Stockholm, Sweden</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Course</th><th scope="col">Taught</th><th scope="col">Material</th></tr></thead>
+              <tbody>
+                <tr><td>Digital Forensics and Incident Response (EP2780)</td><td>Aug – Oct 2026</td><td><a href="https://www.kth.se/student/kurser/kurs/EP2780" target="_blank" rel="noopener">Course page</a><br><a href="references/DigitalForensics.pdf" target="_blank" rel="noopener" aria-label="Syllabus for EP2780 (PDF)">Syllabus (PDF)</a></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-      </aside>
-
-      <div class="teaching-list">
-        <article class="teaching-card featured">
-          <div class="teaching-card-head">
-            <div>
-              <span class="role-badge">Faculty Member</span>
-              <h2>Amirkabir University of Technology</h2>
-            </div>
-            <div class="institution-mark emblem-wrap" aria-label="Amirkabir University of Technology emblem"><img src="assets/img/aut-emblem.png" alt="Amirkabir University of Technology emblem" class="institution-emblem"></div>
+      </article>
+      <article class="school">
+        <img class="emblem" src="assets/img/aut-emblem.png" width="64" height="64" alt="">
+        <div>
+          <h3><a href="https://aut.ac.ir/en" target="_blank" rel="noopener">Amirkabir University of Technology</a></h3>
+          <p class="muted">Faculty member, 2023 – Oct 2025. Tehran, Iran</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Course</th><th scope="col">Taught</th><th scope="col">Material</th></tr></thead>
+              <tbody>
+                <tr><td>Computer Architecture</td><td>Fall 2023, Spring 2025</td><td><a href="references/CA_AUT_Spring2025.pdf" target="_blank" rel="noopener" aria-label="Syllabus for Computer Architecture (PDF)">Syllabus (PDF)</a></td></tr>
+                <tr><td>Cyber-Physical Systems</td><td>Spring 2025</td><td><a href="references/CPS_AUT_Fall2024.pdf" target="_blank" rel="noopener" aria-label="Syllabus for Cyber-Physical Systems (PDF)">Syllabus (PDF)</a></td></tr>
+                <tr><td>Introduction to Logic Design</td><td>Spring 2024</td><td><a href="references/LogicDesign_AUT_Spring2024.pdf" target="_blank" rel="noopener" aria-label="Syllabus for Introduction to Logic Design (PDF)">Syllabus (PDF)</a></td></tr>
+              </tbody>
+            </table>
           </div>
-          <div class="info-grid">
-            <div class="info-chip"><span class="info-icon">📅</span><span>2023 – 2025</span></div>
-            <div class="info-chip"><span class="info-icon">📍</span><span>Tehran, Iran</span></div>
-            <div class="info-chip"><span class="info-icon">👤</span><span>Faculty Member</span></div>
+        </div>
+      </article>
+      <article class="school">
+        <img class="emblem" src="assets/img/ut-emblem.png" width="64" height="64" alt="">
+        <div>
+          <h3><a href="https://ut.ac.ir/en" target="_blank" rel="noopener">University of Tehran</a></h3>
+          <p class="muted">Adjunct instructor, 2021 – 2022. Tehran, Iran</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Course</th><th scope="col">Taught</th><th scope="col">Material</th></tr></thead>
+              <tbody>
+                <tr><td>Core-Based Embedded System Design</td><td>Fall 2021, Fall 2022</td><td></td></tr>
+              </tbody>
+            </table>
           </div>
-          <div class="course-grid">
-            <div class="course-item course-with-link">
-              <span class="course-icon">▣</span>
-              <div class="course-copy">
-                <a class="course-title-link" href="references/CA_AUT_Spring2025.pdf" target="_blank" rel="noopener" title="Open course material for Computer Architecture">
-                  <span class="course-title-text">Computer Architecture</span>
-                  <span class="course-link-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false">
-                      <path d="M7 17L17 7"></path>
-                      <path d="M9 7h8v8"></path>
-                    </svg>
-                  </span>
-                </a>
-              </div>
-            </div>
-            <div class="course-item course-with-link">
-              <span class="course-icon">▣</span>
-              <div class="course-copy">
-                <a class="course-title-link" href="references/LogicDesign_AUT_Spring2024.pdf" target="_blank" rel="noopener" title="Open course material for Introduction of Logic Design">
-                  <span class="course-title-text">Introduction of Logic Design</span>
-                  <span class="course-link-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false">
-                      <path d="M7 17L17 7"></path>
-                      <path d="M9 7h8v8"></path>
-                    </svg>
-                  </span>
-                </a>
-              </div>
-            </div>
-            <div class="course-item course-with-link">
-              <span class="course-icon">▣</span>
-              <div class="course-copy">
-                <a class="course-title-link" href="references/CPS_AUT_Fall2024.pdf" target="_blank" rel="noopener" title="Open course material for Cyber-Physical Systems">
-                  <span class="course-title-text">Cyber-Physical Systems</span>
-                  <span class="course-link-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false">
-                      <path d="M7 17L17 7"></path>
-                      <path d="M9 7h8v8"></path>
-                    </svg>
-                  </span>
-                </a>
-              </div>
-            </div>
-            <div class="course-item course-with-link">
-              <span class="course-icon">▣</span>
-              <div class="course-copy">
-                <a class="course-title-link" href="references/digital-system-design-automation-vhdl-syllabus.pdf" target="_blank" rel="noopener" title="Open course material for Digital System Design Automation Using VHDL">
-                  <span class="course-title-text">Digital System Design Automation Using VHDL</span>
-                  <span class="course-link-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false">
-                      <path d="M7 17L17 7"></path>
-                      <path d="M9 7h8v8"></path>
-                    </svg>
-                  </span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="teaching-card kth-card">
-          <div class="teaching-card-head">
-            <div>
-              <span class="role-badge violet">Teacher</span>
-              <h2>KTH Royal Institute of Technology</h2>
-            </div>
-            <div class="institution-mark emblem-wrap kth-emblem-wrap" aria-label="KTH Royal Institute of Technology emblem"><img src="assets/img/kth-emblem.png" alt="KTH Royal Institute of Technology emblem" class="institution-emblem"></div>
-          </div>
-          <div class="info-grid">
-            <div class="info-chip"><span class="info-icon">📅</span><span>Aug 2026 – Oct 2026</span></div>
-            <div class="info-chip"><span class="info-icon">📍</span><span>Stockholm, Sweden</span></div>
-            <div class="info-chip"><span class="info-icon">👤</span><span>Teacher</span></div>
-          </div>
-          <div class="course-grid single">
-            <div class="course-item kth-course-item">
-              <span class="course-icon">▣</span>
-              <div class="course-copy">
-                <a class="course-title-link" href="https://www.kth.se/student/kurser/kurs/EP2780" target="_blank" rel="noopener" title="Open course material for Digital Forensics and Incident Response EP2780">
-                  <span class="course-title-text">Digital Forensics and Incident Response <strong>(EP2780)</strong></span>
-                  <span class="course-link-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false">
-                      <path d="M7 17L17 7"></path>
-                      <path d="M9 7h8v8"></path>
-                    </svg>
-                  </span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="teaching-card ut-card">
-          <div class="teaching-card-head">
-            <div>
-              <span class="role-badge cyan">Adjunct Instructor</span>
-              <h2>University of Tehran</h2>
-            </div>
-            <div class="institution-mark emblem-wrap" aria-label="University of Tehran emblem"><img src="assets/img/ut-emblem.png" alt="University of Tehran emblem" class="institution-emblem"></div>
-          </div>
-          <div class="info-grid">
-            <div class="info-chip"><span class="info-icon">📅</span><span>2021 – 2023</span></div>
-            <div class="info-chip"><span class="info-icon">📍</span><span>Tehran, Iran</span></div>
-            <div class="info-chip"><span class="info-icon">👤</span><span>Adjunct Instructor</span></div>
-          </div>
-          <div class="course-grid single">
-            <div class="course-item course-with-link">
-              <span class="course-icon">▣</span>
-              <div class="course-copy">
-                <a class="course-title-link" href="references/core-based-embedded-system-design-syllabus.pdf" target="_blank" rel="noopener" title="Open course material for Core-Based Embedded System Design">
-                  <span class="course-title-text">Core-Based Embedded System Design</span>
-                  <span class="course-link-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false">
-                      <path d="M7 17L17 7"></path>
-                      <path d="M9 7h8v8"></path>
-                    </svg>
-                  </span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
+        </div>
+      </article>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="container footer-grid">
-    <div>
-      <strong>Ahmad Shabani</strong>
-      <div class="muted">Hardware &amp; Computer Security · Digital ASIC Design · KTH Royal Institute of Technology</div>
-    </div>
-    <div class="footer-links">
-      <span class="email-obfuscated">ahmadsh [at] kth [dot] se</span> ·
-      <a href="https://kth.se/profile/ahmadsh" target="_blank" rel="noopener">KTH Profile</a> ·
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="muted">© <span data-current-year>2026</span> Ahmad Shabani</p>
+    <nav aria-label="Profiles">
+      <span data-email>ahmadsh [at] kth [dot] se</span>
+      <a href="https://www.kth.se/profile/ahmadsh" target="_blank" rel="noopener">KTH profile</a>
       <a href="https://scholar.google.com/citations?user=iU2Rx7UAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-      <div class="copyright">© <span data-current-year>2026</span> Ahmad Shabani. All rights reserved.</div>
-    </div>
+      <a href="https://orcid.org/0000-0002-4690-4430" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.linkedin.com/in/ahmad-shabani-316460101/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ahmad-shabani" target="_blank" rel="noopener">GitHub</a>
+    </nav>
   </div>
 </footer>
 <script src="assets/js/main.js"></script>

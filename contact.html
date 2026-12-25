@@ -1,694 +1,97 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Ahmad Shabani</title>
+  <meta name="description" content="Contact details and office address of Ahmad Shabani at KTH Royal Institute of Technology, Stockholm.">
+  <link rel="canonical" href="https://ahmad-shabani.github.io/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact | Ahmad Shabani">
+  <meta property="og:description" content="Contact details and office address of Ahmad Shabani at KTH Royal Institute of Technology, Stockholm.">
+  <meta property="og:url" content="https://ahmad-shabani.github.io/contact.html">
+  <meta property="og:image" content="https://ahmad-shabani.github.io/assets/img/ahmad-profile.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-/* ===== Compact Contact page ===== */
-    .contact-compact-hero {
-      padding: 58px 0 26px;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(255, 231, 136, 0.13), transparent 30%),
-        radial-gradient(circle at 84% 16%, rgba(112, 215, 255, 0.13), transparent 28%),
-        linear-gradient(135deg, #171d34 0%, #251250 48%, #0b1024 100%);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .contact-compact-hero .container,
-    .contact-compact-body .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 22px;
-    }
-
-    .contact-compact-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 231, 136, 0.42);
-      color: #ffe788;
-      background: rgba(255, 231, 136, 0.08);
-      font-size: 0.70rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .contact-compact-hero h1 {
-      margin: 12px 0 7px;
-      color: #fff;
-      font-size: clamp(2rem, 3.4vw, 3.35rem);
-      line-height: 1;
-      letter-spacing: -0.055em;
-    }
-
-    .contact-compact-hero p {
-      max-width: 760px;
-      margin: 0;
-      color: rgba(238, 244, 255, 0.80);
-      font-size: 0.92rem;
-      line-height: 1.55;
-    }
-
-    .contact-compact-body {
-      padding: 26px 0 52px;
-      background: #080d1d;
-      min-height: 68vh;
-    }
-
-    .contact-grid-compact {
-      display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 12px;
-      align-items: start;
-    }
-
-    .contact-left-stack {
-      display: grid;
-      gap: 12px;
-    }
-
-    .contact-panel {
-      border: 1px solid rgba(150, 170, 230, 0.20);
-      border-radius: 20px;
-      background:
-        linear-gradient(135deg, rgba(255,255,255,0.045), transparent 36%),
-        rgba(18, 26, 49, 0.86);
-      overflow: hidden;
-      box-shadow: 0 16px 38px rgba(0,0,0,0.18);
-    }
-
-    .contact-panel-inner {
-      padding: 16px;
-    }
-
-    .contact-section-title {
-      margin: 0 0 11px;
-      color: #eef4ff;
-      font-size: 1.05rem;
-      line-height: 1.2;
-      letter-spacing: -0.025em;
-      font-weight: 900;
-    }
-
-    .contact-list-compact {
-      display: grid;
-      gap: 8px;
-    }
-
-    .contact-item-compact {
-      display: grid;
-      grid-template-columns: 38px minmax(0, 1fr);
-      gap: 10px;
-      align-items: center;
-      padding: 10px;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,0.08);
-      background: rgba(255,255,255,0.035);
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-    }
-
-    .contact-item-compact:hover {
-      transform: translateY(-1px);
-      border-color: rgba(255, 231, 136, 0.32);
-      background: rgba(255, 231, 136, 0.065);
-    }
-
-    .contact-icon {
-      width: 38px;
-      height: 38px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 13px;
-      color: #101426;
-      background: linear-gradient(135deg, #fff1a8, #ffd66f);
-      box-shadow: 0 10px 24px rgba(255, 214, 111, 0.12);
-    }
-
-    .contact-icon svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .contact-icon.blue {
-      color: #07121f;
-      background: linear-gradient(135deg, #9de8ff, #62c9ff);
-    }
-
-    .contact-icon.green {
-      color: #061a12;
-      background: linear-gradient(135deg, #b2ffd8, #6de2ac);
-    }
-
-    .contact-label {
-      display: block;
-      color: #aebbd4;
-      font-size: 0.68rem;
-      font-weight: 900;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 2px;
-    }
-
-    .contact-value {
-      display: block;
-      color: #eef4ff;
-      font-size: 0.88rem;
-      font-weight: 800;
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .contact-actions-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .contact-button-compact {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 40px;
-      padding: 9px 12px;
-      border-radius: 14px;
-      color: #101426;
-      background: linear-gradient(135deg, #fff1a8, #ffd66f);
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 950;
-      transition: transform 0.16s ease, filter 0.16s ease;
-      white-space: nowrap;
-    }
-
-    .contact-button-compact.secondary {
-      color: #eaf5ff;
-      background: rgba(120, 215, 255, 0.12);
-      border: 1px solid rgba(120, 215, 255, 0.34);
-    }
-
-    .contact-button-compact:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-    }
-
-    .research-interest-panel {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .research-interest-panel::before {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 4px;
-      background: linear-gradient(180deg, #ffe788, #7dd7ff, #8d5cf6);
-    }
-
-    .research-interest-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .research-interest-main-icon {
-      width: 40px;
-      height: 40px;
-      flex: 0 0 40px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 15px;
-      color: #101426;
-      background: linear-gradient(135deg, #fff1a8, #ffd66f);
-      box-shadow: 0 14px 34px rgba(255, 214, 111, 0.13);
-    }
-
-    .research-interest-main-icon svg {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.1;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .research-interest-title-wrap h2 {
-      margin: 0;
-      color: #eef4ff;
-      font-size: 1.02rem;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      font-weight: 950;
-    }
-
-    .research-interest-title-wrap p {
-      margin: 2px 0 0;
-      color: #aebbd4;
-      font-size: 0.72rem;
-      line-height: 1.35;
-      font-weight: 700;
-    }
-
-    .research-interest-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 7px;
-    }
-
-    .research-interest-item {
-      display: grid;
-      grid-template-columns: 32px minmax(0, 1fr);
-      align-items: center;
-      gap: 9px;
-      padding: 8px 9px;
-      border-radius: 15px;
-      border: 1px solid rgba(255,255,255,0.08);
-      background:
-        linear-gradient(135deg, rgba(255,255,255,0.045), transparent 46%),
-        rgba(255,255,255,0.032);
-    }
-
-    .research-interest-icon {
-      width: 32px;
-      height: 32px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 12px;
-      color: #eaf5ff;
-      background: rgba(125, 215, 255, 0.12);
-      border: 1px solid rgba(125, 215, 255, 0.22);
-    }
-
-    .research-interest-icon.gold {
-      color: #fff0a5;
-      background: rgba(255, 231, 136, 0.10);
-      border-color: rgba(255, 231, 136, 0.25);
-    }
-
-    .research-interest-icon.green {
-      color: #b9ffd9;
-      background: rgba(126, 224, 178, 0.10);
-      border-color: rgba(126, 224, 178, 0.22);
-    }
-
-    .research-interest-icon.purple {
-      color: #dfc9ff;
-      background: rgba(141, 92, 246, 0.12);
-      border-color: rgba(141, 92, 246, 0.25);
-    }
-
-    .research-interest-icon svg {
-      width: 16px;
-      height: 16px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.15;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .research-interest-text {
-      color: #e8f0ff;
-      font-size: 0.78rem;
-      line-height: 1.25;
-      font-weight: 850;
-      letter-spacing: -0.005em;
-    }
-
-    .address-card-compact {
-      padding: 14px 16px 0;
-    }
-
-    .address-line {
-      margin: 0;
-      color: #eef4ff;
-      font-size: 0.92rem;
-      font-weight: 850;
-      line-height: 1.45;
-    }
-
-    .address-muted {
-      color: #aebbd4;
-      font-size: 0.78rem;
-      font-weight: 750;
-      margin-top: 4px;
-    }
-
-    .map-frame-compact {
-      margin-top: 12px;
-      border-radius: 0 0 20px 20px;
-      overflow: hidden;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      height: 300px;
-      background: rgba(255,255,255,0.04);
-    }
-
-    .map-frame-compact iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-      filter: saturate(0.92) contrast(1.03);
-    }
-
-    @media (max-width: 900px) {
-      .contact-grid-compact {
-        grid-template-columns: 1fr;
-      }
-
-      .map-frame-compact {
-        height: 280px;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .contact-compact-hero {
-        padding: 52px 0 24px;
-      }
-
-      .contact-actions-row {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-value {
-        white-space: normal;
-      }
-    }
-  
-    /* Page-specific theme support matching the shared Teaching topbar */
-    body.light-theme .contact-compact-hero,
-    body:not(.dark) .contact-compact-hero {
-      background:
-        radial-gradient(circle at 18% 12%, rgba(255, 214, 111, 0.20), transparent 30%),
-        radial-gradient(circle at 84% 16%, rgba(112, 215, 255, 0.18), transparent 28%),
-        linear-gradient(135deg, #f8faff 0%, #eef3ff 55%, #ffffff 100%);
-      border-bottom-color: rgba(17,22,42,0.08);
-    }
-
-    body.light-theme .contact-compact-body,
-    body:not(.dark) .contact-compact-body {
-      background: #f6f8ff;
-    }
-
-    body.light-theme .contact-panel,
-    body:not(.dark) .contact-panel {
-      background:
-        linear-gradient(135deg, rgba(255,255,255,0.72), transparent 36%),
-        #ffffff;
-      border-color: rgba(17,22,42,0.10);
-      box-shadow: 0 16px 38px rgba(31,43,77,0.10);
-    }
-
-    body.light-theme .contact-compact-hero h1,
-    body:not(.dark) .contact-compact-hero h1,
-    body.light-theme .contact-section-title,
-    body:not(.dark) .contact-section-title,
-    body.light-theme .research-interest-title-wrap h2,
-    body:not(.dark) .research-interest-title-wrap h2,
-    body.light-theme .address-line,
-    body:not(.dark) .address-line {
-      color: #11162a;
-    }
-
-    body.light-theme .contact-compact-hero p,
-    body:not(.dark) .contact-compact-hero p,
-    body.light-theme .address-muted,
-    body:not(.dark) .address-muted,
-    body.light-theme .research-interest-title-wrap p,
-    body:not(.dark) .research-interest-title-wrap p,
-    body.light-theme .contact-label,
-    body:not(.dark) .contact-label {
-      color: #5b6780;
-    }
-
-    body.light-theme .contact-item-compact,
-    body:not(.dark) .contact-item-compact,
-    body.light-theme .research-interest-item,
-    body:not(.dark) .research-interest-item {
-      background: #f7f9ff;
-      border-color: rgba(17,22,42,0.08);
-    }
-
-    body.light-theme .contact-value,
-    body:not(.dark) .contact-value,
-    body.light-theme .research-interest-text,
-    body:not(.dark) .research-interest-text {
-      color: #172238;
-    }
-
-    body.dark .contact-compact-hero {
-      background:
-        radial-gradient(circle at 18% 12%, rgba(255, 231, 136, 0.13), transparent 30%),
-        radial-gradient(circle at 84% 16%, rgba(112, 215, 255, 0.13), transparent 28%),
-        linear-gradient(135deg, #171d34 0%, #251250 48%, #0b1024 100%);
-      border-bottom-color: rgba(255,255,255,0.08);
-    }
-
-    body.dark .contact-compact-body {
-      background: #080d1d;
-    }
-
-    body.dark .contact-panel {
-      background:
-        linear-gradient(135deg, rgba(255,255,255,0.045), transparent 36%),
-        rgba(18, 26, 49, 0.86);
-      border-color: rgba(150, 170, 230, 0.20);
-      box-shadow: 0 16px 38px rgba(0,0,0,0.18);
-    }
-
-    body.dark .contact-compact-hero h1,
-    body.dark .contact-section-title,
-    body.dark .research-interest-title-wrap h2,
-    body.dark .address-line {
-      color: #ffffff;
-    }
-
-    body.dark .contact-compact-hero p,
-    body.dark .address-muted,
-    body.dark .research-interest-title-wrap p,
-    body.dark .contact-label {
-      color: #aebbd4;
-    }
-
-    body.dark .contact-item-compact,
-    body.dark .research-interest-item {
-      background: rgba(255,255,255,0.035);
-      border-color: rgba(255,255,255,0.08);
-    }
-
-    body.dark .contact-value,
-    body.dark .research-interest-text {
-      color: #eef4ff;
-    }
-
-    .research-interest-main-icon,
-    .research-interest-icon {
-      font-size: 1rem;
-      line-height: 1;
-    }
-
-    .research-interest-main-icon {
-      font-size: 1.1rem;
-      font-weight: 900;
-    }
-
-  
-    /* Safety: keep menu visible while scrolling */
-    .topbar {
-      position: sticky !important;
-      top: 0 !important;
-      z-index: 9999 !important;
-      backdrop-filter: blur(18px) !important;
-      -webkit-backdrop-filter: blur(18px) !important;
-    }
-
-  </style>
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark'); } catch (error) {}
+  </script>
 </head>
 <body>
-<header class="topbar">
-  <div class="container nav">
-    <a class="brand" href="index.html"><span class="logo">AS</span><span>Ahmad Shabani</span></a>
-    <button class="mobile-menu" data-nav-toggle>Menu</button>
-    <nav class="nav-links">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Ahmad Shabani</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="career.html">Career</a>
       <a href="teaching.html">Teaching</a>
       <a href="publications.html">Publications</a>
       <a href="projects.html">Projects</a>
-      <a class="active" href="contact.html">Contact</a>
-      <a class="btn gold" href="files/Ahmad_Shabani_CV.pdf" target="_blank">CV</a>
-      <button type="button" data-theme-toggle>◐</button>
+      <a href="contact.html" aria-current="page">Contact</a>
     </nav>
+    <a class="btn primary" href="files/Ahmad_Shabani_CV.pdf" target="_blank" rel="noopener">CV</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
 
-<main>
-    <section class="contact-compact-hero">
-      <div class="container">
-        <span class="contact-compact-kicker">Get in touch</span>
-        <h1>Contact</h1>
-      </div>
-    </section>
-
-    <section class="contact-compact-body">
-      <div class="container">
-        <div class="contact-grid-compact">
-          <aside class="contact-left-stack">
-            <section class="contact-panel">
-              <div class="contact-panel-inner">
-                <h2 class="contact-section-title">Contact details</h2>
-
-                <div class="contact-list-compact">
-                  <div class="contact-item-compact" role="group" aria-label="Email address is written in protected format">
-                    <span class="contact-icon">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                        <path d="M3.5 7.5 12 13l8.5-5.5"></path>
-                      </svg>
-                    </span>
-                    <span>
-                      <span class="contact-label">Email</span>
-                      <span class="contact-value">ahmadsh [at] kth [dot] se</span>
-                    </span>
-                  </div>
-
-                  <a class="contact-item-compact" href="https://kth.se/profile/ahmadsh" target="_blank" rel="noopener">
-                    <span class="contact-icon blue">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9"></circle>
-                        <path d="M3 12h18"></path>
-                        <path d="M12 3a14 14 0 0 1 0 18"></path>
-                        <path d="M12 3a14 14 0 0 0 0 18"></path>
-                      </svg>
-                    </span>
-                    <span>
-                      <span class="contact-label">Website</span>
-                      <span class="contact-value">KTH profile</span>
-                    </span>
-                  </a>
-
-                  <a class="contact-item-compact" href="https://linkedin.com/in/ahmad-shabani-316460101/" target="_blank" rel="noopener">
-                    <span class="contact-icon blue">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M8 11v7"></path>
-                        <path d="M8 8v.01"></path>
-                        <path d="M12 18v-7"></path>
-                        <path d="M12 14.5c0-2 1.2-3.5 3-3.5s3 1.2 3 3.8V18"></path>
-                        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                      </svg>
-                    </span>
-                    <span>
-                      <span class="contact-label">LinkedIn</span>
-                      <span class="contact-value">ahmad-shabani-316460101</span>
-                    </span>
-                  </a>
-
-                  <a class="contact-item-compact" href="https://scholar.google.com/citations?user=iU2Rx7UAAAAJ" target="_blank" rel="noopener">
-                    <span class="contact-icon green">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 3 3 8l9 5 9-5-9-5Z"></path>
-                        <path d="M6 10.5V15c1.8 2.2 10.2 2.2 12 0v-4.5"></path>
-                        <path d="M21 8v6"></path>
-                      </svg>
-                    </span>
-                    <span>
-                      <span class="contact-label">Scholar</span>
-                      <span class="contact-value">Google Scholar profile</span>
-                    </span>
-                  </a>
-                </div>
-
-                <div class="contact-actions-row">
-                  <a class="contact-button-compact" href="files/Ahmad_Shabani_CV.pdf" target="_blank" rel="noopener">Download CV</a>
-                  <a class="contact-button-compact secondary" href="https://maps.google.com/?q=KTH%20Royal%20Institute%20of%20Technology%20Stockholm%20Sweden" target="_blank" rel="noopener">Open map</a>
-                </div>
-              </div>
-            </section>
-</aside>
-
-          <section class="contact-panel">
-            <div class="address-card-compact">
-              <h2 class="contact-section-title">Office location</h2>
-              <p class="address-line">KTH Royal Institute of Technology</p>
-              <p class="address-muted">Stockholm, Sweden</p>
-            </div>
-            <div class="map-frame-compact" aria-label="Map showing KTH Royal Institute of Technology, Stockholm">
-              <iframe
-                title="Map to KTH Royal Institute of Technology, Stockholm"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                src="https://www.google.com/maps?q=KTH%20Royal%20Institute%20of%20Technology%20Stockholm%20Sweden&output=embed">
-              </iframe>
-            </div>
-          </section>
-        </div>
-      </div>
-    </section>
-  </main>
-
-<footer class="footer">
-  <div class="container footer-grid">
-    <div>
-      <strong>Ahmad Shabani</strong>
-      <div class="muted">Hardware &amp; Computer Security · Digital ASIC Design · KTH Royal Institute of Technology</div>
+<main id="main">
+<section class="page-head">
+    <div class="wrap">
+      <h1>Contact</h1>
+      <p>Email is the best way to reach me about research, teaching or collaboration.</p>
     </div>
-    <div class="footer-links">
-      <span class="email-obfuscated">ahmadsh [at] kth [dot] se</span> ·
-      <a href="https://kth.se/profile/ahmadsh" target="_blank" rel="noopener">KTH Profile</a> ·
+  </section>
+
+  <section class="section">
+    <div class="wrap contact">
+      <div>
+        <h2>Details</h2>
+        <dl>
+          <dt>Email</dt>
+          <dd><span data-email>ahmadsh [at] kth [dot] se</span></dd>
+          <dt>KTH profile</dt>
+          <dd><a href="https://www.kth.se/profile/ahmadsh" target="_blank" rel="noopener">kth.se/profile/ahmadsh</a></dd>
+          <dt>Google Scholar</dt>
+          <dd><a href="https://scholar.google.com/citations?user=iU2Rx7UAAAAJ" target="_blank" rel="noopener">Ahmad Shabani (Ph.D.)</a></dd>
+          <dt>ORCID</dt>
+          <dd><a href="https://orcid.org/0000-0002-4690-4430" target="_blank" rel="noopener">0000-0002-4690-4430</a></dd>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/ahmad-shabani-316460101/" target="_blank" rel="noopener">ahmad-shabani-316460101</a></dd>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/ahmad-shabani" target="_blank" rel="noopener">ahmad-shabani</a></dd>
+        </dl>
+      </div>
+      <div>
+        <h2>Office</h2>
+        <p>Division of Network and Systems Engineering<br>KTH Royal Institute of Technology<br>Teknikringen 33, 100 44 Stockholm, Sweden</p>
+        <iframe title="Map showing Teknikringen 33, Stockholm" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Teknikringen%2033%2C%20Stockholm%2C%20Sweden&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="muted">© <span data-current-year>2026</span> Ahmad Shabani</p>
+    <nav aria-label="Profiles">
+      <span data-email>ahmadsh [at] kth [dot] se</span>
+      <a href="https://www.kth.se/profile/ahmadsh" target="_blank" rel="noopener">KTH profile</a>
       <a href="https://scholar.google.com/citations?user=iU2Rx7UAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-      <div class="copyright">© <span data-current-year>2026</span> Ahmad Shabani. All rights reserved.</div>
-    </div>
+      <a href="https://orcid.org/0000-0002-4690-4430" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.linkedin.com/in/ahmad-shabani-316460101/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ahmad-shabani" target="_blank" rel="noopener">GitHub</a>
+    </nav>
   </div>
 </footer>
 <script src="assets/js/main.js"></script>
-
-<script>
-  (function () {
-    const applyTheme = (mode) => {
-      const isDark = mode === 'dark';
-      document.documentElement.classList.toggle('dark', isDark);
-      document.documentElement.classList.toggle('light-theme', !isDark);
-      document.body.classList.toggle('dark', isDark);
-      document.body.classList.toggle('light-theme', !isDark);
-      localStorage.setItem('theme', mode);
-      localStorage.setItem('site-theme', mode);
-    };
-
-    const saved = localStorage.getItem('theme') || localStorage.getItem('site-theme');
-    if (saved === 'dark' || saved === 'light') {
-      applyTheme(saved);
-    }
-
-    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-      button.addEventListener('click', function (event) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        const nowDark = document.body.classList.contains('dark') || document.documentElement.classList.contains('dark');
-        applyTheme(nowDark ? 'light' : 'dark');
-      }, true);
-    });
-  })();
-</script>
-
 </body>
 </html>

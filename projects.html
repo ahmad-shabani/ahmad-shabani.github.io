@@ -1,810 +1,166 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Ahmad Shabani</title>
+  <meta name="description" content="Open-source research code and industrial projects by Ahmad Shabani in hardware security, ASIC and FPGA design, and IoT systems.">
+  <link rel="canonical" href="https://ahmad-shabani.github.io/projects.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects | Ahmad Shabani">
+  <meta property="og:description" content="Open-source research code and industrial projects by Ahmad Shabani in hardware security, ASIC and FPGA design, and IoT systems.">
+  <meta property="og:url" content="https://ahmad-shabani.github.io/projects.html">
+  <meta property="og:image" content="https://ahmad-shabani.github.io/assets/img/ahmad-profile.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-
-    .career-hero {
-      padding: 62px 0 34px;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(255, 231, 136, 0.18), transparent 28%),
-        radial-gradient(circle at 82% 18%, rgba(112, 215, 255, 0.16), transparent 26%),
-        linear-gradient(135deg, var(--hero-a, #18203d), var(--hero-b, #311866) 58%, var(--hero-c, #0b1024));
-      border-bottom: 1px solid var(--border, rgba(255,255,255,0.09));
-    }
-    .career-hero h1 {
-      margin: 0 0 8px;
-      color: #fff;
-      font-size: clamp(2.25rem, 4vw, 4.25rem);
-      line-height: 0.98;
-      letter-spacing: -0.06em;
-    }
-    .career-hero p {
-      max-width: 860px;
-      margin: 0;
-      color: rgba(238,244,255,0.82);
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-    body:not(.dark) .career-hero {
-      background: linear-gradient(135deg, #f8faff, #eef3ff 60%, #ffffff);
-    }
-    body:not(.dark) .career-hero h1 { color: #111827; }
-    body:not(.dark) .career-hero p { color: #4b5872; }
-
-    .career-section {
-      padding: 30px 0;
-    }
-    .career-section.compact-top { padding-top: 24px; }
-    .career-section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 14px;
-    }
-    .career-section-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      color: #2c1f00;
-      background: linear-gradient(135deg, #fff1a8, #ffd66f);
-      font-size: 0.72rem;
-      font-weight: 950;
-      text-transform: uppercase;
-      letter-spacing: 0.075em;
-    }
-    .career-section-title {
-      margin: 8px 0 0;
-      color: var(--text, #f8fafc);
-      font-size: clamp(1.55rem, 2.3vw, 2.25rem);
-      letter-spacing: -0.045em;
-    }
-    body:not(.dark) .career-section-title { color: #111827; }
-
-    .project-research-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .project-research-card {
-      position: relative;
-      display: grid;
-      grid-template-columns: 72px minmax(0, 1fr);
-      gap: 12px;
-      padding: 14px;
-      border-radius: 22px;
-      background:
-        radial-gradient(circle at 12% 0%, rgba(255, 231, 136, 0.14), transparent 38%),
-        linear-gradient(135deg, rgba(125, 215, 255, 0.08), transparent 50%),
-        var(--card, #ffffff);
-      border: 1px solid var(--border, rgba(30,41,59,0.12));
-      box-shadow: 0 14px 32px rgba(15,23,42,0.07);
-      overflow: hidden;
-    }
-    body.dark .project-research-card {
-      background:
-        radial-gradient(circle at 12% 0%, rgba(255, 231, 136, 0.11), transparent 38%),
-        linear-gradient(135deg, rgba(125, 215, 255, 0.08), transparent 50%),
-        rgba(17,24,39,0.92);
-      border-color: rgba(255,255,255,0.10);
-    }
-    .project-research-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 4px;
-      background: linear-gradient(90deg, #ffe788, #70d7ff, #8d5cf6);
-      opacity: 0.95;
-    }
-
-    .project-icon-frame {
-      width: 66px;
-      height: 66px;
-      display: grid;
-      place-items: center;
-      border-radius: 19px;
-      background: rgba(255,255,255,0.72);
-      border: 1px solid rgba(30,41,59,0.10);
-      overflow: hidden;
-    }
-    body.dark .project-icon-frame {
-      background: rgba(255,255,255,0.08);
-      border-color: rgba(255,255,255,0.10);
-    }
-    .project-icon-frame img {
-      width: 56px;
-      height: 56px;
-      object-fit: contain;
-    }
-
-    .project-research-body h3 {
-      margin: 0 0 5px;
-      color: var(--text, #111827);
-      font-size: 0.96rem;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-      font-weight: 950;
-    }
-    body.dark .project-research-body h3 { color: #eef4ff; }
-
-    .project-code-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .project-code {
-      color: #1268a8;
-      font-size: 0.76rem;
-      font-weight: 950;
-      letter-spacing: 0.075em;
-      text-transform: uppercase;
-    }
-    body.dark .project-code { color: #70d7ff; }
-    .project-year-pill {
-      display: inline-flex;
-      width: fit-content;
-      padding: 4px 8px;
-      border-radius: 999px;
-      color: #111827;
-      background: #ffe788;
-      font-size: 0.66rem;
-      font-weight: 950;
-      white-space: nowrap;
-    }
-
-    .project-desc {
-      margin: 0 0 9px;
-      color: var(--muted, #64748b);
-      font-size: 0.75rem;
-      line-height: 1.45;
-    }
-    body.dark .project-desc { color: #aebbd4; }
-
-    .project-mini-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin: 0 0 10px;
-    }
-    .project-mini-tags span {
-      padding: 4px 7px;
-      border-radius: 999px;
-      background: rgba(125, 215, 255, 0.10);
-      border: 1px solid rgba(125, 215, 255, 0.20);
-      color: var(--muted, #64748b);
-      font-size: 0.62rem;
-      font-weight: 850;
-    }
-    body.dark .project-mini-tags span { color: #cfd9f0; }
-
-    .project-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      min-height: 28px;
-      padding: 6px 8px;
-      border-radius: 10px;
-      color: #31415c;
-      background: linear-gradient(135deg, rgba(255,255,255,0.86), rgba(245,249,255,0.92));
-      border: 1px solid rgba(30,41,59,0.10);
-      box-shadow: 0 6px 16px rgba(15,23,42,0.055);
-      text-decoration: none;
-      font-size: 0.67rem;
-      font-weight: 900;
-      line-height: 1;
-    }
-    body.dark .project-link {
-      color: #e7efff;
-      background: linear-gradient(135deg, rgba(255,255,255,0.070), rgba(255,255,255,0.035));
-      border-color: rgba(255,255,255,0.10);
-      box-shadow: 0 8px 18px rgba(0,0,0,0.16);
-    }
-    .project-link.github {
-      color: #111827;
-      background: linear-gradient(135deg, #fff1a8, #ffd66f);
-      border-color: rgba(255, 214, 111, 0.72);
-    }
-    .project-link svg {
-      width: 13px;
-      height: 13px;
-      fill: currentColor;
-    }
-
-    .project-filter-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 10px;
-      padding: 10px 12px;
-      border-radius: 18px;
-      background: var(--card, #fff);
-      border: 1px solid var(--border, rgba(30,41,59,0.12));
-      box-shadow: 0 10px 26px rgba(15,23,42,0.06);
-    }
-    body.dark .project-filter-bar {
-      background: rgba(17,24,39,0.92);
-      border-color: rgba(255,255,255,0.10);
-    }
-    .project-filter-title {
-      color: var(--text, #111827);
-      font-size: 0.90rem;
-      font-weight: 950;
-      letter-spacing: -0.015em;
-    }
-    body.dark .project-filter-title { color: #eef4ff; }
-
-    .project-filters {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 6px;
-    }
-    .project-filter {
-      border: 1px solid rgba(125, 215, 255, 0.20);
-      background: rgba(125, 215, 255, 0.10);
-      color: var(--muted, #64748b);
-      padding: 5px 9px;
-      border-radius: 999px;
-      font-size: 0.66rem;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    body.dark .project-filter { color: #cfd9f0; }
-    .project-filter.active,
-    .project-filter:hover {
-      color: #111827;
-      background: linear-gradient(135deg, #fff1a8, #ffd66f);
-      border-color: rgba(255, 214, 111, 0.72);
-    }
-
-    .project-job-list {
-      display: grid;
-      gap: 7px;
-    }
-    .project-job-row {
-      display: grid;
-      grid-template-columns: 38px minmax(0, 1fr) 170px 110px 36px;
-      gap: 10px;
-      align-items: center;
-      padding: 10px 12px;
-      border-radius: 18px;
-      background: var(--card, #fff);
-      border: 1px solid var(--border, rgba(30,41,59,0.12));
-      box-shadow: 0 10px 26px rgba(15,23,42,0.06);
-      cursor: pointer;
-    }
-    body.dark .project-job-row {
-      background: rgba(17,24,39,0.92);
-      border-color: rgba(255,255,255,0.10);
-    }
-
-    .project-number {
-      width: 30px;
-      height: 30px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #fff1a8, #ffd66f);
-      color: #111827;
-      font-size: 0.70rem;
-      font-weight: 950;
-    }
-    .project-title-button {
-      border: 0;
-      padding: 0;
-      margin: 0;
-      background: transparent;
-      color: var(--text, #111827);
-      font-size: 0.90rem;
-      font-weight: 950;
-      letter-spacing: -0.015em;
-      text-align: left;
-      cursor: pointer;
-      line-height: 1.25;
-    }
-    body.dark .project-title-button { color: #eef4ff; }
-    .project-company-pill {
-      display: inline-flex;
-      width: fit-content;
-      max-width: 330px;
-      margin-top: 5px;
-      padding: 5px 9px;
-      border-radius: 10px;
-      color: #0f6b45;
-      background: #e9fff3;
-      border: 1px solid #b7efd0;
-      font-size: 0.66rem;
-      font-weight: 900;
-      text-decoration: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    body.dark .project-company-pill {
-      color: #c9ffe4;
-      background: rgba(126, 224, 178, 0.14);
-      border-color: rgba(126,224,178,0.30);
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 6px;
-    }
-    .project-tags span {
-      padding: 3px 7px;
-      border-radius: 999px;
-      background: rgba(125, 215, 255, 0.10);
-      border: 1px solid rgba(125, 215, 255, 0.20);
-      color: var(--muted, #64748b);
-      font-size: 0.62rem;
-      font-weight: 850;
-    }
-    body.dark .project-tags span { color: #cfd9f0; }
-
-    .project-meta {
-      display: grid;
-      justify-items: end;
-      gap: 6px;
-    }
-    .project-github-icon {
-      width: 32px;
-      height: 32px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      color: #111827;
-      background: linear-gradient(135deg, #fff1a8, #ffd66f);
-      border: 0;
-      text-decoration: none;
-    }
-    .project-github-icon svg {
-      width: 16px;
-      height: 16px;
-      fill: currentColor;
-    }
-
-    .project-more {
-      width: 32px;
-      height: 32px;
-      border: 0;
-      border-radius: 11px;
-      display: grid;
-      place-items: center;
-      gap: 3px;
-      background: linear-gradient(135deg, #fff1a8, #ffd66f);
-      cursor: pointer;
-    }
-    .project-more span {
-      width: 15px;
-      height: 2px;
-      border-radius: 999px;
-      background: #111827;
-      transition: .18s ease;
-    }
-    .project-job-row.open .project-more span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
-    .project-job-row.open .project-more span:nth-child(2) { opacity: 0; }
-    .project-job-row.open .project-more span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
-
-    .project-details {
-      grid-column: 2 / -1;
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      transition: .24s ease;
-    }
-    .project-job-row.open .project-details {
-      max-height: 220px;
-      opacity: 1;
-      padding-top: 4px;
-    }
-    .project-details p {
-      margin: 0;
-      color: var(--muted, #64748b);
-      font-size: 0.77rem;
-      line-height: 1.55;
-    }
-    body.dark .project-details p { color: #aebbd4; }
-
-    @media (max-width: 980px) {
-      .project-research-grid { grid-template-columns: 1fr; }
-      .project-filter-bar {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-      .project-filters { justify-content: flex-start; }
-      .project-job-row {
-        grid-template-columns: 36px minmax(0, 1fr) 36px;
-      }
-      .project-meta {
-        grid-column: 2 / 3;
-        justify-items: start;
-        display: flex;
-        flex-wrap: wrap;
-      }
-      .project-github-icon {
-        grid-column: 3 / 4;
-        grid-row: 1 / 2;
-      }
-      .project-more {
-        grid-column: 3 / 4;
-        grid-row: 2 / 3;
-      }
-      .project-details { grid-column: 2 / -1; }
-    }
-
-    @media (max-width: 620px) {
-      .project-research-card {
-        grid-template-columns: 1fr;
-      }
-      .project-icon-frame {
-        width: 58px;
-        height: 58px;
-      }
-      .project-icon-frame img {
-        width: 50px;
-        height: 50px;
-      }
-    }
-
-    /* Safety: keep menu visible while scrolling */
-    .topbar {
-      position: sticky !important;
-      top: 0 !important;
-      z-index: 9999 !important;
-      backdrop-filter: blur(18px) !important;
-      -webkit-backdrop-filter: blur(18px) !important;
-    }
-
-  </style>
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark'); } catch (error) {}
+  </script>
 </head>
 <body>
-<header class="topbar">
-  <div class="container nav">
-    <a class="brand" href="index.html"><span class="logo">AS</span><span>Ahmad Shabani</span></a>
-    <button class="mobile-menu" data-nav-toggle>Menu</button>
-    <nav class="nav-links">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Ahmad Shabani</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="career.html">Career</a>
       <a href="teaching.html">Teaching</a>
       <a href="publications.html">Publications</a>
-      <a class="active" href="projects.html">Projects</a>
+      <a href="projects.html" aria-current="page">Projects</a>
       <a href="contact.html">Contact</a>
-      <a class="btn gold" href="files/Ahmad_Shabani_CV.pdf" target="_blank">CV</a>
-      <button type="button" data-theme-toggle>◐</button>
     </nav>
+    <a class="btn primary" href="files/Ahmad_Shabani_CV.pdf" target="_blank" rel="noopener">CV</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
 
-<main>
-  <section class="career-hero">
-    <div class="container">
+<main id="main">
+<section class="page-head">
+    <div class="wrap">
       <h1>Projects</h1>
-      <p><span class="skill-tool">research prototypes</span>
-        <span class="skill-tool">source-code material</span>
-        <span class="skill-tool">hardware security</span>
-        <span class="skill-tool">ASIC/FPGA systems</span>
-        <span class="skill-tool">embedded software</span>
-        <span class="skill-tool">IoT platforms</span>
-        <span class="skill-tool">and security-aware engineering.</span></p>
+      <p>Open research code that accompanies my papers, and industrial projects in ASIC, FPGA and IoT systems.</p>
     </div>
   </section>
 
-  <section class="section career-section compact-top" id="research-materials">
-    <div class="container">
-      <div class="career-section-head">
-        <div>
-          <span class="career-section-kicker">01 · Research material</span>
-          <h2 class="career-section-title">Paper-linked repositories</h2>
-        </div>
-      </div>
-
-      <div class="project-research-grid">
-
-        <article class="project-research-card">
-          <div class="project-icon-frame">
-            <img src="assets/img/pmtp-icon.svg" alt="PMTP project icon">
-          </div>
-          <div class="project-research-body">
-            <div class="project-code-row">
-              <span class="project-code">PMTP</span>
-              <span class="project-year-pill">TCAD · 2020</span>
-            </div>
-            <h3>MAX-SAT-Based Hardware Trojan Detection Flow</h3>
-            <p class="project-desc">Identifies low-transition-probability nets and inserts design-for-trust logic so rare Trojan-triggering conditions become easier to activate and observe.</p>
-            <div class="project-mini-tags"><span>Hardware Security</span><span>MAX-SAT</span><span>Verilog</span><span>Perl</span></div>
-            <div class="project-links">
-              <a class="project-link github" href="https://github.com/ahmad-shabani/PMTP" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
-                GitHub
-              </a>
-              <a class="project-link" href="papers/pmtp-max-sat-hardware-trojan.pdf" target="_blank" rel="noopener">Paper</a>
-              <a class="project-link" href="https://doi.org/10.1109/TCAD.2018.2889663" target="_blank" rel="noopener">DOI</a>
-            </div>
-          </div>
+  <section class="section" id="code">
+    <div class="wrap">
+      <h2>Research code</h2>
+      <div class="repos">
+        <article class="repo">
+          <img src="assets/img/pmtp-icon.svg" width="52" height="52" alt="">
+          <h3>PMTP: MAX-SAT-based Trojan detection</h3>
+          <p>Finds nets that rarely switch and inserts design-for-trust logic, so that a hidden Trojan is easier to activate and observe. TCAD, 2020.</p>
+          <p class="links"><a href="https://github.com/ahmad-shabani/PMTP" target="_blank" rel="noopener" aria-label="PMTP code on GitHub">Code</a> <a href="https://doi.org/10.1109/TCAD.2018.2889663" target="_blank" rel="noopener" aria-label="PMTP paper">Paper</a></p>
         </article>
-
-        <article class="project-research-card">
-          <div class="project-icon-frame">
-            <img src="assets/img/podem-icon.svg" alt="PODEM project icon">
-          </div>
-          <div class="project-research-body">
-            <div class="project-code-row">
-              <span class="project-code">PODEM</span>
-              <span class="project-year-pill">JNCA · 2020</span>
-            </div>
-            <h3>Property-Based Design Modification for IoT Devices</h3>
-            <p class="project-desc">Low-cost DfTr prototype for resource-constrained IoT circuits using transition extraction, CNF/WCNF generation, Partial Max-SAT optimization, and secure-design generation.</p>
-            <div class="project-mini-tags"><span>Hardware Security</span><span>IoT</span><span>EDA</span><span>Perl</span></div>
-            <div class="project-links">
-              <a class="project-link github" href="https://github.com/ahmad-shabani/PODEM" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
-                GitHub
-              </a>
-              <a class="project-link" href="papers/podem-low-cost-design-modification.pdf" target="_blank" rel="noopener">Paper</a>
-              <a class="project-link" href="https://doi.org/10.1016/j.jnca.2020.102713" target="_blank" rel="noopener">DOI</a>
-            </div>
-          </div>
+        <article class="repo">
+          <img src="assets/img/podem-icon.svg" width="52" height="52" alt="">
+          <h3>PODEM: design modification for IoT devices</h3>
+          <p>A low-cost design-for-trust flow for resource-constrained circuits, based on partial MAX-SAT optimization. JNCA, 2020.</p>
+          <p class="links"><a href="https://github.com/ahmad-shabani/PODEM" target="_blank" rel="noopener" aria-label="PODEM code on GitHub">Code</a> <a href="https://doi.org/10.1016/j.jnca.2020.102713" target="_blank" rel="noopener" aria-label="PODEM paper">Paper</a></p>
         </article>
-
-        <article class="project-research-card">
-          <div class="project-icon-frame">
-            <img src="assets/img/scs-icon.svg" alt="SCS project icon">
-          </div>
-          <div class="project-research-body">
-            <div class="project-code-row">
-              <span class="project-code">SCS</span>
-              <span class="project-year-pill">TCAS-II · 2021</span>
-            </div>
-            <h3>Partition-Based Test-Pattern Shuffling Scheme</h3>
-            <p class="project-desc">Transition-aware test-pattern generation and partition-based shuffling flow for strengthening side-channel-based Hardware Trojan detection sensitivity.</p>
-            <div class="project-mini-tags"><span>Hardware Security</span><span>Side Channel</span><span>Test Patterns</span><span>EDA</span></div>
-            <div class="project-links">
-              <a class="project-link github" href="https://github.com/ahmad-shabani/TestGen-TrojanDetect" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
-                GitHub
-              </a>
-              <a class="project-link" href="papers/partition-based-shuffling-hardware-trojan.pdf" target="_blank" rel="noopener">Paper</a>
-              <a class="project-link" href="https://doi.org/10.1109/TCSII.2020.3001263" target="_blank" rel="noopener">DOI</a>
-            </div>
-          </div>
+        <article class="repo">
+          <img src="assets/img/scs-icon.svg" width="52" height="52" alt="">
+          <h3>Partition-based test-pattern shuffling</h3>
+          <p>Generates and reorders test patterns to make side-channel-based Trojan detection more sensitive. TCAS-II, 2021.</p>
+          <p class="links"><a href="https://github.com/ahmad-shabani/TestGen-TrojanDetect" target="_blank" rel="noopener" aria-label="Test-pattern shuffling code on GitHub">Code</a> <a href="https://doi.org/10.1109/TCSII.2020.3001263" target="_blank" rel="noopener" aria-label="Test-pattern shuffling paper">Paper</a></p>
         </article>
-
       </div>
     </div>
   </section>
 
-  <section class="section career-section" id="project-portfolio">
-    <div class="container">
-      <div class="career-section-head">
-        <div>
-          <span class="career-section-kicker">02 · Engineering portfolio</span>
-          <h2 class="career-section-title">Industrial and research projects</h2>
+  <section class="section" id="portfolio">
+    <div class="wrap">
+      <h2>Industrial and research projects</h2>
+      <article class="entry">
+        <p class="when">2024</p>
+        <div class="body">
+          <h3>Automatic chip tester for automotive applications</h3>
+          <p class="org">CROUSE PJS Co.</p>
+          <p>An automatic test system for automotive chips, built on a Zynq FPGA SoC.</p>
         </div>
-      </div>
-
-      <div class="project-filter-bar">
-        <div class="project-filter-title">Filter projects</div>
-        <div class="project-filters" aria-label="Project filters">
-          <button class="project-filter active" data-filter="all">All</button>
-          <button class="project-filter" data-filter="hardware">Hardware</button>
-          <button class="project-filter" data-filter="software">Software</button>
-          <button class="project-filter" data-filter="asic">ASIC</button>
-          <button class="project-filter" data-filter="fpga">FPGA</button>
-          <button class="project-filter" data-filter="security">Security</button>
+      </article>
+      <article class="entry">
+        <p class="when">2022 – 2023</p>
+        <div class="body">
+          <h3>High-speed, fault-tolerant CAN transceivers</h3>
+          <p class="org">Mana Excellence Center</p>
+          <p>Front-end and back-end digital ASIC design.</p>
         </div>
-      </div>
-
-      <div class="project-job-list">
-
-        <article class="project-job-row" data-project-row data-tags="hardware software security">
-          <div class="project-number">01</div>
-          <div class="project-main">
-            <button class="project-title-button" type="button" data-project-toggle>Evaluate Security Measures in Distributed Management System for Smart Grid</button>
-            <div class="project-company-pill">Iran's National Elites Foundation / University of Tehran</div>
-            <div class="project-tags"><span>Security</span><span>Hardware</span><span>Smart Grid</span></div>
-          </div>
-          <div class="project-meta">
-            <span class="career-year">2020</span>
-            <span class="career-location">📍 Tehran, Iran</span>
-          </div>
-          <a class="project-github-icon" href="https://github.com/ahmad-shabani" target="_blank" rel="noopener" aria-label="GitHub project link">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
-          </a>
-          <button class="project-more" type="button" aria-label="Show project details" data-project-toggle><span></span><span></span><span></span></button>
-          <div class="project-details"><p>Evaluated security considerations and countermeasures for distributed management systems used in smart-grid environments.</p></div>
-        </article>
-
-        <article class="project-job-row" data-project-row data-tags="hardware software">
-          <div class="project-number">02</div>
-          <div class="project-main">
-            <button class="project-title-button" type="button" data-project-toggle>National IoT-Based Monitoring and Management Platform for Water and Wastewater</button>
-            <div class="project-company-pill">Niroo Research Institute, Smart Grid Center</div>
-            <div class="project-tags"><span>IoT</span><span>Software</span><span>Hardware</span></div>
-          </div>
-          <div class="project-meta">
-            <span class="career-year">2018–2019</span>
-            <span class="career-location">📍 Tehran, Iran</span>
-          </div>
-          <a class="project-github-icon" href="https://github.com/ahmad-shabani" target="_blank" rel="noopener" aria-label="GitHub project link">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
-          </a>
-          <button class="project-more" type="button" aria-label="Show project details" data-project-toggle><span></span><span></span><span></span></button>
-          <div class="project-details"><p>Contributed to an IoT-based system for monitoring and management of water and wastewater infrastructure, combining embedded sensing, communication, and system integration.</p></div>
-        </article>
-
-        <article class="project-job-row" data-project-row data-tags="hardware software security">
-          <div class="project-number">03</div>
-          <div class="project-main">
-            <button class="project-title-button" type="button" data-project-toggle>Communication and Security Considerations of Smart Power Grid</button>
-            <div class="project-company-pill">Niroo Research Institute, Smart Grid Center</div>
-            <div class="project-tags"><span>Security</span><span>Communication</span><span>Smart Grid</span></div>
-          </div>
-          <div class="project-meta">
-            <span class="career-year">2019</span>
-            <span class="career-location">📍 Tehran, Iran</span>
-          </div>
-          <a class="project-github-icon" href="https://github.com/ahmad-shabani" target="_blank" rel="noopener" aria-label="GitHub project link">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
-          </a>
-          <button class="project-more" type="button" aria-label="Show project details" data-project-toggle><span></span><span></span><span></span></button>
-          <div class="project-details"><p>Supervised a project investigating communication requirements, security risks, and design considerations for smart power-grid deployments.</p></div>
-        </article>
-
-        <article class="project-job-row" data-project-row data-tags="hardware software fpga">
-          <div class="project-number">04</div>
-          <div class="project-main">
-            <button class="project-title-button" type="button" data-project-toggle>Automatic Chip Tester for Automotive Applications Based on Zynq FPGA SoC</button>
-            <div class="project-company-pill">CROUSE PJS Co.</div>
-            <div class="project-tags"><span>FPGA</span><span>Hardware</span><span>Software</span></div>
-          </div>
-          <div class="project-meta">
-            <span class="career-year">2024</span>
-            <span class="career-location">📍 Tehran, Iran</span>
-          </div>
-          <a class="project-github-icon" href="https://github.com/ahmad-shabani" target="_blank" rel="noopener" aria-label="GitHub project link">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
-          </a>
-          <button class="project-more" type="button" aria-label="Show project details" data-project-toggle><span></span><span></span><span></span></button>
-          <div class="project-details"><p>Designed an automatic chip testing system for automotive applications using a Zynq FPGA SoC, bridging programmable logic, embedded software, and test automation.</p></div>
-        </article>
-
-        <article class="project-job-row" data-project-row data-tags="hardware asic security">
-          <div class="project-number">05</div>
-          <div class="project-main">
-            <button class="project-title-button" type="button" data-project-toggle>Digital ASIC Design of High-Speed and Fault-Tolerant CAN Transceivers</button>
-            <div class="project-company-pill">Mana Excellence Center</div>
-            <div class="project-tags"><span>ASIC</span><span>Hardware</span><span>Automotive</span></div>
-          </div>
-          <div class="project-meta">
-            <span class="career-year">2022–2023</span>
-            <span class="career-location">📍 Tehran, Iran</span>
-          </div>
-          <a class="project-github-icon" href="https://github.com/ahmad-shabani" target="_blank" rel="noopener" aria-label="GitHub project link">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
-          </a>
-          <button class="project-more" type="button" aria-label="Show project details" data-project-toggle><span></span><span></span><span></span></button>
-          <div class="project-details"><p>Worked on digital ASIC design tasks for high-speed and fault-tolerant CAN transceivers, covering implementation-level design and automotive reliability requirements.</p></div>
-        </article>
-
-        <article class="project-job-row" data-project-row data-tags="hardware software">
-          <div class="project-number">06</div>
-          <div class="project-main">
-            <button class="project-title-button" type="button" data-project-toggle>Smart Electricity Meter: Hardware and Firmware Development</button>
-            <div class="project-company-pill">Shahab Co.</div>
-            <div class="project-tags"><span>Hardware</span><span>Firmware</span><span>IoT</span></div>
-          </div>
-          <div class="project-meta">
-            <span class="career-year">2021–2022</span>
-            <span class="career-location">📍 Tehran, Iran</span>
-          </div>
-          <a class="project-github-icon" href="https://github.com/hiddenman23?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub project link">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
-          </a>
-          <button class="project-more" type="button" aria-label="Show project details" data-project-toggle><span></span><span></span><span></span></button>
-          <div class="project-details"><p>Developed a low-cost, non-destructive ESP-based smart electricity meter capable of measuring energy, voltage, and current across twelve input channels.</p></div>
-        </article>
-
-        <article class="project-job-row" data-project-row data-tags="hardware asic security">
-          <div class="project-number">07</div>
-          <div class="project-main">
-            <button class="project-title-button" type="button" data-project-toggle>Digital ASIC Verification and Back-End of Immobilizer IC for Automotive Key-Fobs</button>
-            <div class="project-company-pill">Freelance Project</div>
-            <div class="project-tags"><span>ASIC</span><span>Verification</span><span>Automotive</span></div>
-          </div>
-          <div class="project-meta">
-            <span class="career-year">2023</span>
-            <span class="career-location">📍 Tehran, Iran</span>
-          </div>
-          <a class="project-github-icon" href="https://github.com/ahmad-shabani" target="_blank" rel="noopener" aria-label="GitHub project link">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
-          </a>
-          <button class="project-more" type="button" aria-label="Show project details" data-project-toggle><span></span><span></span><span></span></button>
-          <div class="project-details"><p>Designed and verified digital components of a transponder IC used in automotive key-fobs, including back-end implementation tasks for the immobilizer IC.</p></div>
-        </article>
-
-        <article class="project-job-row" data-project-row data-tags="hardware software">
-          <div class="project-number">08</div>
-          <div class="project-main">
-            <button class="project-title-button" type="button" data-project-toggle>Gas Meter Telemetry Add-on Based on Computer Vision</button>
-            <div class="project-company-pill">Shahab Co.</div>
-            <div class="project-tags"><span>Software</span><span>Hardware</span><span>Vision</span></div>
-          </div>
-          <div class="project-meta">
-            <span class="career-year">2021–2022</span>
-            <span class="career-location">📍 Tehran, Iran</span>
-          </div>
-          <a class="project-github-icon" href="https://github.com/ahmad-shabani" target="_blank" rel="noopener" aria-label="GitHub project link">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.92 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
-          </a>
-          <button class="project-more" type="button" aria-label="Show project details" data-project-toggle><span></span><span></span><span></span></button>
-          <div class="project-details"><p>Built a compact telemetry and supervised monitoring add-on for traditional gas meters using machine vision and image-processing methods.</p></div>
-        </article>
-
-      </div>
+      </article>
+      <article class="entry">
+        <p class="when">2023</p>
+        <div class="body">
+          <h3>Immobilizer IC for automotive key fobs</h3>
+          <p class="org">Freelance project</p>
+          <p>Design of the digital part of the transponder IC, with verification and back-end implementation.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="when">2021 – 2022</p>
+        <div class="body">
+          <h3>Smart electricity meter</h3>
+          <p class="org">Shahab Co.</p>
+          <p>Hardware and firmware for a low-cost, non-destructive ESP-based meter that measures energy, voltage and current on twelve input channels. <a href="https://github.com/hiddenman23?tab=repositories" target="_blank" rel="noopener" aria-label="Smart electricity meter code on GitHub">Code on GitHub</a></p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="when">2021 – 2022</p>
+        <div class="body">
+          <h3>Gas meter telemetry add-on</h3>
+          <p class="org">Shahab Co.</p>
+          <p>A small device that adds telemetry and supervised monitoring to traditional gas meters, using machine vision and image processing.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="when">2020</p>
+        <div class="body">
+          <h3>Security of distributed management systems for the smart grid</h3>
+          <p class="org">Iran’s National Elites Foundation, University of Tehran</p>
+          <p>Evaluation of security measures in distributed management systems (DMS).</p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="when">2019</p>
+        <div class="body">
+          <h3>Communication and security of the smart power grid</h3>
+          <p class="org">Niroo Research Institute, Smart Grid Center</p>
+          <p>Project supervisor.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="when">2018 – 2019</p>
+        <div class="body">
+          <h3>National project on water and wastewater monitoring</h3>
+          <p class="org">Niroo Research Institute, Smart Grid Center</p>
+          <p>Monitoring and management of water and wastewater, based on an IoT ecosystem.</p>
+        </div>
+      </article>
     </div>
   </section>
-
 </main>
 
-<footer class="footer">
-  <div class="container footer-grid">
-    <div>
-      <strong>Ahmad Shabani</strong>
-      <div class="muted">Hardware &amp; Computer Security · Digital ASIC Design · KTH Royal Institute of Technology</div>
-    </div>
-    <div class="footer-links">
-      <span class="email-obfuscated">ahmadsh [at] kth [dot] se</span> ·
-      <a href="https://kth.se/profile/ahmadsh" target="_blank" rel="noopener">KTH Profile</a> ·
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="muted">© <span data-current-year>2026</span> Ahmad Shabani</p>
+    <nav aria-label="Profiles">
+      <span data-email>ahmadsh [at] kth [dot] se</span>
+      <a href="https://www.kth.se/profile/ahmadsh" target="_blank" rel="noopener">KTH profile</a>
       <a href="https://scholar.google.com/citations?user=iU2Rx7UAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-      <div class="copyright">© <span data-current-year>2026</span> Ahmad Shabani. All rights reserved.</div>
-    </div>
+      <a href="https://orcid.org/0000-0002-4690-4430" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.linkedin.com/in/ahmad-shabani-316460101/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ahmad-shabani" target="_blank" rel="noopener">GitHub</a>
+    </nav>
   </div>
 </footer>
 <script src="assets/js/main.js"></script>
-<script>
-  document.querySelectorAll('[data-project-row]').forEach((row) => {
-    row.addEventListener('click', (event) => {
-      if (event.target.closest('a')) return;
-      row.classList.toggle('open');
-    });
-  });
-
-  document.querySelectorAll('[data-project-toggle]').forEach((button) => {
-    button.addEventListener('click', (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      button.closest('[data-project-row]').classList.toggle('open');
-    });
-  });
-
-  document.querySelectorAll('.project-filter').forEach((button) => {
-    button.addEventListener('click', () => {
-      document.querySelectorAll('.project-filter').forEach((btn) => btn.classList.remove('active'));
-      button.classList.add('active');
-      const filter = button.dataset.filter;
-      document.querySelectorAll('[data-project-row]').forEach((row) => {
-        const tags = row.dataset.tags || '';
-        row.style.display = filter === 'all' || tags.includes(filter) ? '' : 'none';
-      });
-    });
-  });
-</script>
 </body>
 </html>
