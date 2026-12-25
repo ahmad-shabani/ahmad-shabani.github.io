@@ -82,20 +82,23 @@ ul { padding-left: 1.15em; }
 .section { padding-block: 52px; }
 .section + .section { border-top: 1px solid var(--line); }
 .section > .wrap > h2 { margin-bottom: 24px; }
-.prose { max-width: 68ch; }
+.prose p { max-width: 84ch; }
 .prose p + p { margin-top: 1em; }
 .more { margin-top: 24px; }
 
+/* Frames around the content */
+.card { padding: 22px 26px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.cards { display: grid; gap: 16px; }
+
 /* Dated entries: appointments, education, jobs, projects */
-.entry { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 6px 32px; padding-block: 22px; border-top: 1px solid var(--line); }
-.entry:first-of-type { border-top: 0; padding-top: 0; }
-.entry:last-of-type { padding-bottom: 0; }
+.entry { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 6px 32px; }
 .entry .when { font-weight: 600; font-variant-numeric: tabular-nums; }
 .entry .when span { display: block; font-weight: 400; color: var(--muted); font-size: .95rem; }
 .entry .org { margin-top: 3px; }
 .entry .body > p:not(.org), .entry .body > ul { margin-top: 9px; max-width: 68ch; color: var(--muted); }
 
-.interests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 44px; }
+.interests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.interests .card:last-child { grid-column: 1 / -1; }
 .interests p { margin-top: 5px; color: var(--muted); }
 
 .skills { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 32px; }
@@ -108,7 +111,6 @@ ul { padding-left: 1.15em; }
 .class-photo img { width: 100%; height: auto; border-radius: 10px; }
 .school { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; }
 .school .emblem { width: 64px; height: 64px; padding: 6px; border-radius: 8px; background: #fff; border: 1px solid var(--line); object-fit: contain; }
-.school + .school { margin-top: 42px; }
 .school .muted { margin-top: 3px; }
 .table-wrap { margin-top: 14px; overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
@@ -122,7 +124,7 @@ td:nth-child(2) { width: 28%; }
 .filters button { min-height: 44px; padding: 8px 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
 .filters button:hover { border-color: var(--text); }
 .filters button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); font-weight: 600; }
-.pub { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 24px; padding-block: 20px; border-top: 1px solid var(--line); }
+.pub { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 24px; }
 .pub[hidden] { display: none; }
 .pub .year { font-weight: 600; font-variant-numeric: tabular-nums; }
 .pub h3 { font-size: 1.08rem; line-height: 1.35; text-wrap: pretty; }
@@ -132,13 +134,13 @@ td:nth-child(2) { width: 28%; }
 
 /* Projects */
 .repos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.repo { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.repo { display: flex; flex-direction: column; }
 .repo img { width: 52px; height: 52px; margin-bottom: 14px; }
 .repo p { margin-top: 8px; color: var(--muted); }
 .repo .links { margin-top: auto; padding-top: 14px; display: flex; gap: 20px; }
 
 /* Contact */
-.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; }
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; }
 .contact h2 { margin-bottom: 18px; }
 .contact dt { font-weight: 600; }
 .contact dd { margin-bottom: 18px; overflow-wrap: anywhere; }
@@ -162,8 +164,9 @@ td:nth-child(2) { width: 28%; }
   .repos, .contact { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .card { padding: 18px; }
   .section { padding-block: 40px; }
-  .interests { grid-template-columns: 1fr; gap: 22px; }
+  .interests { grid-template-columns: 1fr; }
   .entry, .pub, .skills { grid-template-columns: 1fr; }
   .entry .when span { display: inline; }
   .entry .when span::before { content: "· "; }
