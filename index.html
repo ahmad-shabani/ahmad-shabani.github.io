@@ -67,7 +67,7 @@
   <section class="section" id="bio">
     <div class="wrap">
       <h2>Biography</h2>
-      <div class="prose">
+      <div class="card prose">
         <p>I am a Postdoctoral Researcher at <a href="https://www.kth.se/en" target="_blank" rel="noopener">KTH Royal Institute of Technology</a>, funded by <a href="https://wasp-sweden.org/" target="_blank" rel="noopener">WASP</a>, working at the intersection of cybersecurity, computer architecture, and hardware security. My research interests include <strong>CPU/GPU microarchitectural security, hardware Trojans, side-channel attacks</strong>, and secure hardware design, with my current research focusing on identifying side-channel vulnerabilities in GPU architectures. My doctoral research on hardware security and trust received an Outstanding PhD Dissertation Award at <strong>ISCISC 2022</strong>.</p>
         <p>Prior to joining KTH, I served as an <strong>Assistant Professor</strong> at <a href="https://aut.ac.ir/en" target="_blank" rel="noopener">Amirkabir University of Technology</a>. My teaching experience includes <strong>Computer Architecture, Logic Design, Cyber-Physical Systems, and Digital Forensics and Incident Response</strong>, as well as the development of new course syllabi. My academic background is complemented by several years of industrial experience in digital ASIC design, FPGA/SoC development, and hardware–software co-design.</p>
       </div>
@@ -78,11 +78,11 @@
     <div class="wrap">
       <h2>Research interests</h2>
       <div class="interests">
-        <div><h3>Transient microarchitectural attacks</h3><p>How speculative and transient execution in modern processors can leak confidential data.</p></div>
-        <div><h3>CPU/GPU side-channel and covert-channel attacks</h3><p>What shared caches, memory and schedulers reveal about other workloads.</p></div>
-        <div><h3>Hardware Trojans and trust</h3><p>Detecting, locating and neutralizing malicious changes made to integrated circuits.</p></div>
-        <div><h3>Design for hardware trust</h3><p>Changing a design before fabrication so that a hidden Trojan is easier to trigger and observe.</p></div>
-        <div><h3>Secure computer architectures</h3><p>Building protection into processors and embedded platforms from the start.</p></div>
+        <div class="card"><h3>Transient microarchitectural attacks</h3><p>How speculative and transient execution in modern processors can leak confidential data.</p></div>
+        <div class="card"><h3>CPU/GPU side-channel and covert-channel attacks</h3><p>What shared caches, memory and schedulers reveal about other workloads.</p></div>
+        <div class="card"><h3>Hardware Trojans and trust</h3><p>Detecting, locating and neutralizing malicious changes made to integrated circuits.</p></div>
+        <div class="card"><h3>Design for hardware trust</h3><p>Changing a design before fabrication so that a hidden Trojan is easier to trigger and observe.</p></div>
+        <div class="card"><h3>Secure computer architectures</h3><p>Building protection into processors and embedded platforms from the start.</p></div>
       </div>
     </div>
   </section>
@@ -90,7 +90,8 @@
   <section class="section" id="appointments">
     <div class="wrap">
       <h2>Academic appointments</h2>
-      <article class="entry">
+      <div class="cards three">
+      <article class="card entry">
         <p class="when">Nov 2025 – Present<span>Stockholm, Sweden</span></p>
         <div class="body">
           <h3>Postdoctoral Researcher, Computer Security</h3>
@@ -98,7 +99,7 @@
           <p>Division of <a href="https://www.kth.se/nse" target="_blank" rel="noopener">Network and Systems Engineering</a>, School of Electrical Engineering and Computer Science. Funded by <a href="https://wasp-sweden.org/" target="_blank" rel="noopener">WASP</a>. The work looks for side-channel vulnerabilities in GPU architectures.</p>
         </div>
       </article>
-      <article class="entry">
+      <article class="card entry">
         <p class="when">Dec 2024 – Oct 2025<span>Tehran, Iran</span></p>
         <div class="body">
           <h3>Assistant Professor</h3>
@@ -106,7 +107,7 @@
           <p>Electronics Division, Department of Electrical Engineering. <a href="https://aut.ac.ir/cv/26645/Ahmad-Shabani?slc_lang=en&amp;cv=26645&amp;mod=scv" target="_blank" rel="noopener">University profile</a></p>
         </div>
       </article>
-      <article class="entry">
+      <article class="card entry">
         <p class="when">2021 – 2022<span>Tehran, Iran</span></p>
         <div class="body">
           <h3>Adjunct Instructor</h3>
@@ -114,6 +115,7 @@
           <p>Department of Digital Systems, School of Electrical and Computer Engineering.</p>
         </div>
       </article>
+      </div>
       <p class="more"><a href="career.html">Education, industrial experience and awards</a></p>
     </div>
   </section>
@@ -121,7 +123,8 @@
   <section class="section" id="selected">
     <div class="wrap">
       <h2>Selected publications</h2>
-      <article class="pub" data-topic="puf">
+      <div class="cards one">
+      <article class="card pub" data-topic="puf">
         <p class="year">2023</p>
         <div>
           <h3><a href="https://doi.org/10.1016/j.jnca.2023.103693" target="_blank" rel="noopener">DC-PUF: Machine learning-resistant PUF-based authentication protocol using dependency chain for resource-constraint IoT devices</a></h3>
@@ -129,7 +132,7 @@
           <p><em>Journal of Network and Computer Applications, 217, 103693</em></p>
         </div>
       </article>
-      <article class="pub" data-topic="trojan">
+      <article class="card pub" data-topic="trojan">
         <p class="year">2021</p>
         <div>
           <h3><a href="https://doi.org/10.1109/TCSII.2021.3074549" target="_blank" rel="noopener">SAT-Based Integrated Hardware Trojan Detection and Localization Approach Through Path-Delay Analysis</a></h3>
@@ -137,7 +140,7 @@
           <p><em>IEEE Transactions on Circuits and Systems II: Express Briefs, 68(8), 2850–2854</em></p>
         </div>
       </article>
-      <article class="pub" data-topic="trojan">
+      <article class="card pub" data-topic="trojan">
         <p class="year">2020</p>
         <div>
           <h3><a href="https://doi.org/10.1109/TCAD.2018.2889663" target="_blank" rel="noopener">PMTP: A MAX-SAT-Based Approach to Detect Hardware Trojan Using Propagation of Maximum Transition Probability</a></h3>
@@ -145,6 +148,7 @@
           <p><em>IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, 39(1), 25–33</em></p>
         </div>
       </article>
+      </div>
       <p class="more"><a href="publications.html">All publications</a></p>
     </div>
   </section>
